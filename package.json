@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/LystranG/opencode-proxy-provider.git"
+    "url": "git+https://github.com/LystranG/opencode-proxy-provider.git"
   },
   "publishConfig": {
     "access": "public"

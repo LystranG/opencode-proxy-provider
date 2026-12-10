@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   publish:
@@ -21,11 +22,10 @@ jobs:
         with:
           bun-version: "1.4.4"
 
-      - name: Setup Node.js for npm publish
+      - name: Setup Node.js (npm >= 11.5.1 for OIDC Trusted Publishing)
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
-          registry-url: "https://registry.npmjs.org"
+          node-version: "24"
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -48,8 +48,6 @@ jobs:
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish to npm
+      - name: Publish to npm via OIDC Trusted Publishing
         if: steps.check.outputs.published == 'false'
-        run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
